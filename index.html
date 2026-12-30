@@ -1,40 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>JLPT N4 Simulator | 100 Soal Lengkap</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: { extend: { animation: { fadeIn: 'fadeIn 0.3s ease-out' }, keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } } } }
-        }
-    </script>
-    <style>
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
-        .dark ::-webkit-scrollbar-track { background: #374151; }
-        .fade-in { animation: fadeIn 0.3s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Joki Koin | Roburbia Holic</title>
+<meta name="claude:search" content="Form order joki koin Roblox tanpa login dari Roburbia Holic. Pelanggan mengisi username, memilih paket koin dan pembayaran lunas atau DP 50%, lalu membuat nota berupa gambar. Tampilan pink dan marun.">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdeceb;--card:#fff;--ink:#4a1420;--mut:#8a5a63;--line:#dfb8bc;--sel:#7a2233;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Plus Jakarta Sans',sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px}
+h1{font:400 44px/1 'Pirata One',serif;text-align:center;margin:0}
+h1+p{text-align:center;margin:4px 0 20px;color:var(--mut)}
+h2{font-size:16px;margin:22px 0 8px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+small{color:var(--mut)}
+label.o{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+label.o input{position:absolute;opacity:0}
+label.o:has(:checked){background:var(--sel);color:var(--on);border-color:var(--sel)}
+label.o:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+label.o span span{display:block;font-size:12px;opacity:.8}
+label.o>span:last-child{text-align:right;font-weight:800}
+s{font-weight:400}
+#sum{margin:20px 0 10px;font-weight:600}
+button{width:100%;font:800 16px 'Plus Jakarta Sans',sans-serif;padding:15px;border:0;border-radius:12px;background:var(--sel);color:var(--on);cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+#out{display:none;margin-top:18px;text-align:center}
+#out img{width:100%;border-radius:12px;border:1px solid var(--line)}
+</style>
 </head>
-<body class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
-    <div id="root"></div>
-    
-    <!-- Load Data Questions -->
-    <script src="js/questions-part-2.js"></script>
-    <script src="js/questions-part-3.js"></script>
-    <script src="js/questions-part-4.js"></script>
-    <script src="js/questions-part-5.js"></script>
-    <script src="js/questions-part-6.js"></script>
-    
-    <!-- Load Quiz Engine & UI Components -->
-    <script src="js/quiz-engine.js"></script>
-    <script src="js/ui-components.js"></script>
-    
-    <!-- Load Final App -->
-    <script src="js/app.js"></script>
+<body>
+<main>
+<h1>Roburbia Holic</h1>
+<p>Joki koin tanpa login. Tidak perlu password.</p>
+
+<h2><label for="u">Username Roblox</label></h2>
+<input type="text" id="u" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="contoh: budi_123">
+<small id="hint">3–20 karakter: huruf, angka, atau _</small>
+
+<h2>Pilih paket koin</h2>
+<div id="list"></div>
+
+<h2>Pembayaran</h2>
+<label class="o"><input type="radio" name="pay" value="full"><span>Bayar langsung (lunas)</span></label>
+<label class="o"><input type="radio" name="pay" value="dp"><span>DP 50%<span>Sisanya dibayar kemudian</span></span></label>
+
+<p id="sum" aria-live="polite">Lengkapi data di atas.</p>
+<button id="btn" disabled>Print nota</button>
+
+<div id="out">
+<p><b>Tekan lama gambar untuk menyimpan</b>, lalu kirim ke DM TikTok roburbia_holic.</p>
+<img id="img" alt="Nota order">
+<button id="dl" style="margin-top:10px">Unduh nota</button>
+<p id="msg" role="status"></p>
+</div>
+</main>
+<script>
+const P=[[6500,4000,4000,'30 menit'],[13000,8000,8000,'1 jam'],[19500,12000,11500,'1 jam 30 menit'],[26000,16000,15000,'2 jam'],[32500,20000,18500,'2 jam 30 menit'],[39000,24000,22000,'3 jam'],[45500,28000,25500,'3 jam 30 menit'],[52000,32000,29000,'4 jam'],[58500,36000,32500,'4 jam 30 menit'],[65000,40000,36000,'5 jam'],[130000,80000,71000,'10 jam'],[195000,120000,105000,'15 jam'],[260000,160000,138000,'20 jam'],[325000,200000,170000,'25 jam'],[390000,240000,201000,'30 jam'],[455000,280000,231000,'35 jam'],[520000,320000,260000,'40 jam']];
+const $=id=>document.getElementById(id), n=x=>x.toLocaleString('id-ID'), rp=x=>'Rp'+n(x);
+$('list').innerHTML=P.map((p,i)=>`<label class="o"><input type="radio" name="pkg" value="${i}"><span><b>${n(p[0])} koin</b><span>Estimasi ${p[3]}${i==16?' (paling hemat)':''}</span></span><span>${p[1]>p[2]?`<s>${n(p[1])}</s> `:''}${rp(p[2])}</span></label>`).join('');
+
+function data(){
+  const u=$('u').value.trim(), k=document.querySelector('[name=pkg]:checked'), m=document.querySelector('[name=pay]:checked');
+  const p=k&&P[k.value], dp=m&&m.value=='dp';
+  return {u,p,m,dp,ok:/^[A-Za-z0-9_]{3,20}$/.test(u)&&p&&m,now:p&&m?(dp?p[2]/2:p[2]):0};
+}
+function update(){
+  const d=data();
+  $('btn').disabled=!d.ok;
+  $('out').style.display='none';
+  $('hint').textContent=d.u&&!/^[A-Za-z0-9_]{3,20}$/.test(d.u)?'Username belum valid. Pakai 3–20 huruf, angka, atau _':'3–20 karakter: huruf, angka, atau _';
+  $('sum').textContent=d.p&&d.m?`Total ${rp(d.p[2])}. Bayar sekarang ${rp(d.now)}${d.dp?', sisa '+rp(d.p[2]-d.now):''}.`:'Lengkapi data di atas.';
+}
+document.addEventListener('input',update);
+document.addEventListener('change',update);
+
+$('btn').onclick=async()=>{
+  const d=data(); if(!d.ok)return;
+  try{await document.fonts.load("80px 'Pirata One'");await document.fonts.load("800 30px 'Plus Jakarta Sans'")}catch(e){}
+  const c=document.createElement('canvas'); c.width=720; c.height=1040;
+  const x=c.getContext('2d'), t=new Date();
+  const F="'Plus Jakarta Sans',sans-serif";
+  const txt=(s,px,y,font,col='#4a1420',al='left')=>{x.font=font;x.fillStyle=col;x.textAlign=al;x.fillText(s,px,y)};
+  x.fillStyle='#fdeceb';x.fillRect(0,0,720,1040);
+  x.fillStyle='#fff';x.fillRect(32,190,656,720);
+  txt('Roburbia Holic',360,105,"80px 'Pirata One',serif",'#4a1420','center');
+  txt('Nota order joki koin (tanpa login)',360,155,'600 26px '+F,'#8a5a63','center');
+  const rows=[['No. nota','RH-'+Date.now().toString(36).toUpperCase()],['Tanggal',t.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})],['Username',d.u],['Jumlah koin',n(d.p[0])],['Estimasi',d.p[3]],['Harga normal',rp(d.p[1])],['Potongan',rp(d.p[1]-d.p[2])],['Total',rp(d.p[2])],['Pembayaran',d.dp?'DP 50%':'Lunas (langsung)'],['Bayar sekarang',rp(d.now)],['Sisa',rp(d.p[2]-d.now)]];
+  rows.forEach((r,i)=>{
+    const y=250+i*62;
+    txt(r[0],64,y,'400 25px '+F,'#8a5a63');
+    txt(r[1],656,y,(i==2||i==7||i==9?'800 ':'600 ')+'25px '+F,'#4a1420','right');
+    x.fillStyle='#f0d5d7';x.fillRect(64,y+20,592,2);
+  });
+  txt('Status: menunggu konfirmasi pembayaran',360,950,'800 25px '+F,'#4a1420','center');
+  txt('Estimasi di luar antrean',360,985,'400 22px '+F,'#8a5a63','center');
+  txt('DM TikTok: roburbia_holic',360,1018,'600 22px '+F,'#4a1420','center');
+  $('img').src=c.toDataURL('image/png');
+  $('out').style.display='block';
+  $('out').scrollIntoView();
+};
+
+let dl=null;
+if(window.claude){$('dl').hidden=true;claude.use('downloads').then(r=>{dl=r;$('dl').hidden=!r})}
+$('dl').onclick=async()=>{
+  const name='nota-'+$('u').value.trim()+'.png', src=$('img').src;
+  if(!dl){const a=document.createElement('a');a.href=src;a.download=name;a.click();return}
+  const b=atob(src.split(',')[1]);
+  try{await dl.save({filename:name,data:new Blob([Uint8Array.from(b,c=>c.charCodeAt(0))],{type:'image/png'})});$('msg').textContent=''}
+  catch(e){$('msg').textContent='Nota belum terunduh. Coba lagi, atau tekan lama gambarnya.'}
+};
+</script>
 </body>
 </html>
